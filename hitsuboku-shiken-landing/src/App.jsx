@@ -1,6 +1,25 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import Home from "./pages/Home";
+import Individual from "./pages/Individual";
+import "./styles.css";
 
-const content = [
+function App() {
+  return (
+    <Router>
+      <div className="min-h-screen bg-black text-white">
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/individual" element={<Individual />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
   {
     title: "筆墨紙硯工作室",
     subtitle: "把紙上流動的筆觸，化作你在螢幕前的靈魂。",
