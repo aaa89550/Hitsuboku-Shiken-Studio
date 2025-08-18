@@ -5,8 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>筆墨紙硯工作室</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#f7f3ed',
+              ink: '#2c2c2c',
+              accent: '#9b8579',
+            },
+            fontFamily: {
+              serif: ['"Noto Serif TC"', '"Noto Serif JP"', 'serif'],
+            },
+            transitionDuration: {
+              '2000': '2000ms',
+            }
+          }
+        }
+      }
+    </script>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
       
       @keyframes fadeInUp {
         from {

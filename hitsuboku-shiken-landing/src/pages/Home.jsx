@@ -80,51 +80,50 @@ const content = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="hero-gradient min-h-screen flex items-center justify-center text-center px-4 py-20">
-        <div className="container mx-auto section-animate">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-shadow">{content.hero.title}</h1>
-          <p className="text-xl md:text-2xl mb-4 text-shadow">{content.hero.subtitle}</p>
-          <p className="text-lg md:text-xl text-gray-300">{content.hero.description}</p>
+      <section className="min-h-screen flex items-center justify-center text-center px-4 py-20">
+        <div className="container mx-auto">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">{content.hero.title}</h1>
+          <p className="text-xl md:text-2xl mb-4">{content.hero.subtitle}</p>
+          <p className="text-lg md:text-xl">{content.hero.description}</p>
         </div>
       </section>
 
       {/* Brand Story */}
-      <section className="py-20 px-4">
+      <section className="py-20 px-4 border-t border-black">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center section-animate">{content.brand.title}</h2>
-          <div className="text-lg md:text-xl leading-relaxed whitespace-pre-line section-animate-delay-1">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{content.brand.title}</h2>
+          <div className="text-lg md:text-xl leading-relaxed whitespace-pre-line">
             {content.brand.content}
           </div>
         </div>
       </section>
 
       {/* Mission */}
-      <section className="py-20 px-4 bg-gray-900">
+      <section className="py-20 px-4 border-t border-black">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center section-animate">{content.mission.title}</h2>
-          <p className="text-lg md:text-xl mb-12 text-center section-animate-delay-1">{content.mission.intro}</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{content.mission.title}</h2>
+          <p className="text-lg md:text-xl mb-12 text-center">{content.mission.intro}</p>
           <div className="grid md:grid-cols-3 gap-8">
             {content.mission.points.map((point, index) => (
-              <div key={point.title} className={\`p-6 bg-gray-800 rounded-lg section-animate-delay-\${index + 1}\`}>
+              <div key={point.title} className="p-6 border border-black">
                 <h3 className="text-xl font-bold mb-4">{point.title}</h3>
-                <p className="text-gray-300">{point.desc}</p>
+                <p>{point.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-20 px-4">
+      <section className="py-20 px-4 border-t border-black">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center section-animate">{content.services.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">{content.services.title}</h2>
           <div className="grid md:grid-cols-2 gap-8">
             {content.services.items.map((service, index) => (
-              <div key={service.title} className={\`p-6 border border-gray-700 rounded-lg hover:border-gray-500 transition-colors section-animate-delay-\${index % 2 + 1}\`}>
+              <div key={service.title} className="p-6 border border-black">
                 <h3 className="text-xl font-bold mb-4">{service.title}</h3>
-                <p className="text-gray-300">{service.desc}</p>
+                <p>{service.desc}</p>
               </div>
             ))}
           </div>
@@ -132,30 +131,30 @@ export default function Home() {
       </section>
 
       {/* Vision */}
-      <section className="py-20 px-4 bg-gray-900">
+      <section className="py-20 px-4 border-t border-black">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center section-animate">{content.vision.title}</h2>
-          <div className="text-lg md:text-xl leading-relaxed mb-8 whitespace-pre-line text-center section-animate-delay-1">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{content.vision.title}</h2>
+          <div className="text-lg md:text-xl leading-relaxed mb-8 whitespace-pre-line text-center">
             {content.vision.content}
           </div>
-          <div className="text-lg md:text-xl leading-relaxed whitespace-pre-line text-center section-animate-delay-2">
+          <div className="text-lg md:text-xl leading-relaxed whitespace-pre-line text-center">
             {content.vision.outro}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4">
+      <section className="py-20 px-4 border-t border-black">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 section-animate">{content.cta.title}</h2>
-          <p className="text-lg md:text-xl mb-4 whitespace-pre-line section-animate-delay-1">{content.cta.subtitle}</p>
-          <p className="text-lg md:text-xl mb-8 section-animate-delay-1">{content.cta.description}</p>
-          <div className="flex flex-wrap justify-center gap-4 section-animate-delay-2">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">{content.cta.title}</h2>
+          <p className="text-lg md:text-xl mb-4 whitespace-pre-line">{content.cta.subtitle}</p>
+          <p className="text-lg md:text-xl mb-8">{content.cta.description}</p>
+          <div className="flex flex-wrap justify-center gap-4">
             {content.cta.buttons.map(button => (
               <Link
                 key={button.title}
                 to={button.link}
-                className="px-8 py-3 bg-white text-black rounded-full font-bold hover:bg-gray-200 transition-colors"
+                className="px-8 py-3 border border-black font-bold"
               >
                 {button.title}
               </Link>
