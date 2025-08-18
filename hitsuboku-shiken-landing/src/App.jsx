@@ -5,7 +5,6 @@ import Home from "./pages/Home";
 import Individual from "./pages/Individual";
 import Enterprise from "./pages/Enterprise";
 import Creator from "./pages/Creator";
-import "./styles/theme.css";
 
 function App() {
   return (

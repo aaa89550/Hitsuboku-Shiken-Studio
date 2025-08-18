@@ -179,9 +179,9 @@ function Individual() {
           <p className="text-xl mb-12 text-center">{content.vtuberCreation.subtitle}</p>
           <div className="grid md:grid-cols-2 gap-8">
             {content.vtuberCreation.steps.map(step => (
-              <div key={step.title} className="card p-8">
+              <div key={step.title} className="border border-[#e5e5e5] p-8 transition-all hover:bg-[#f8f8f8]">
                 <h3 className="text-xl font-medium mb-4">{step.title}</h3>
-                <p className="text-gray-600">{step.desc}</p>
+                <p className="text-[#666666]">{step.desc}</p>
               </div>
             ))}
           </div>
