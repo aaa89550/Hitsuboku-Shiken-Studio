@@ -1,0 +1,154 @@
+@import url('../styles/theme.css');
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--wa-gofun);
+  z-index: 50;
+  font-family: var(--font-gothic);
+  height: var(--header-height);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.header-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Logo */
+.logo-link {
+  display: flex; /* 使用 flex 來垂直置中圖片 */
+  align-items: center;
+  height: 100%; /* 讓連結區域填滿 Header 高度 */
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.logo-link:hover {
+  opacity: 0.8;
+}
+
+.logo-image {
+  height: 45px; /* 明確設定 Logo 圖片的高度 */
+  width: auto;   /* 寬度自動，保持長寬比 */
+  object-fit: contain; /* 確保圖片完整顯示不被切割 */
+}
+
+/* Navigation */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Desktop Navigation */
+.desktop-nav {
+  display: none; /* Hidden on mobile */
+  gap: calc(var(--spacing-unit) * 2.5);
+}
+
+.nav-item {
+  display: block;
+  text-decoration: none;
+  text-align: right;
+  transition: opacity 0.3s;
+}
+
+.nav-item:hover {
+  opacity: 0.7;
+}
+
+.nav-item.active {
+  opacity: 1;
+}
+
+.nav-item-main {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--wa-sumi);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-style: italic; /* 英文改為斜體 */
+  transition: color 0.3s ease;
+}
+
+.nav-item:hover .nav-item-main {
+  color: var(--wa-murasaki); /* mouseover 時變色為紫色 */
+}
+
+.nav-item-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--wa-murasaki); /* 中文字色改為紫色 */
+}
+
+/* Mobile Menu */
+.mobile-menu-button {
+  display: block;
+  color: var(--wa-sumi);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-menu-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background-color: var(--wa-gofun);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: var(--spacing-unit) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-unit);
+}
+
+.mobile-nav-item {
+  text-decoration: none;
+  text-align: center;
+}
+
+.mobile-nav-main {
+  display: block;
+  font-size: 1rem;
+  color: var(--wa-sumi);
+  text-transform: uppercase;
+  font-style: italic; /* 英文改為斜體 */
+  transition: color 0.3s ease;
+}
+
+.mobile-nav-item:hover .mobile-nav-main {
+  color: var(--wa-murasaki); /* mouseover 時變色為紫色 */
+}
+
+.mobile-nav-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--wa-murasaki); /* 中文字色改為紫色 */
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: flex;
+  }
+  .mobile-menu-button {
+    display: none;
+  }
+}

@@ -1,27 +1,66 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import './Header.css';
+
+const navItems = [
+  { to: "/services", main: "SERVICES", sub: "服務介紹" },
+  { to: "/portfolio", main: "PORTFOLIO", sub: "合作實績" },
+  { to: "/inquiry/personal", main: "VT AVATAR", sub: "角色委託" },
+  { to: "/inquiry/business", main: "BRANDING", sub: "企業委託" },
+  { to: "/academy", main: "VT KNOW-HOW", sub: "VT學堂" },
+];
+
+const NavItem = ({ to, main, sub }) => (
+  <NavLink to={to} className="nav-item">
+    <span className="nav-item-main">{main}</span>
+    <span className="nav-item-sub">{sub}</span>
+  </NavLink>
+);
 
 export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const closeMobileMenu = () => setIsMenuOpen(false);
+
   return (
-    <header className="fixed top-0 left-0 w-full bg-white border-b border-[#e5e5e5] z-50">
-      <nav className="container mx-auto px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="text-xl hover:opacity-80 transition-opacity">
-            筆墨紙硯
-          </Link>
-          <div className="hidden md:flex space-x-12">
-            <Link to="/individual" className="nav-link hover:text-gray-600 transition-colors">個人勢委託</Link>
-            <Link to="/enterprise" className="nav-link hover:text-gray-600 transition-colors">企業品牌委託</Link>
-            <Link to="/creator" className="nav-link hover:text-gray-600 transition-colors">創作者合作說明</Link>
-            <Link to="/creators" className="nav-link hover:text-gray-600 transition-colors">合作創作者介紹</Link>
+    <header className="header">
+      <div className="header-container">
+        {/* Logo */}
+        <Link to="/" className="logo-link" onClick={closeMobileMenu}>
+          <img
+            src="/HSS_Logo02.jpg"
+            alt="筆墨紙硯工作室 Logo"
+            className="logo-image"
+          />
+        </Link>
+
+        {/* Navigation */}
+        <nav className="header-nav">
+          {/* Desktop Navigation */}
+          <div className="desktop-nav">
+            {navItems.map(item => <NavItem key={item.to} {...item} />)}
           </div>
-          <button className="md:hidden text-ink">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-16 6h16" />
+
+          {/* Mobile Menu Button */}
+          <button className="mobile-menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+            <svg className="mobile-menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-16 6h16"} />
             </svg>
           </button>
+        </nav>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="mobile-menu">
+          {navItems.map(item => (
+            <NavLink key={item.to} to={item.to} className="mobile-nav-item" onClick={closeMobileMenu}>
+              <span className="mobile-nav-main">{item.main}</span>
+              <span className="mobile-nav-sub">{item.sub}</span>
+            </NavLink>
+          ))}
         </div>
-      </nav>
+      )}
     </header>
   );
 }

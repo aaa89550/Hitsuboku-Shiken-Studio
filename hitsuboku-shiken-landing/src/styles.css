@@ -1,11 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
+@import url('./styles/theme.css');
 
-:root {
-  --bg-color: #f7f3ed;
-  --text-color: #2c2c2c;
-  --accent-color: #9b8579;
-}
-
+/* Reset and Base Styles */
 * {
   margin: 0;
   padding: 0;
@@ -13,12 +8,59 @@
 }
 
 body {
-  font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  line-height: 1.8;
-  letter-spacing: 0.03em;
+  font-family: var(--font-gothic);
+  background-color: var(--wa-gofun);
+  color: var(--wa-sumi);
+  line-height: 1.75;
+  letter-spacing: 0.05em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-mincho);
+  font-weight: 600;
+  color: var(--wa-sumi);
+  margin-bottom: calc(var(--spacing-unit) * 0.75);
+}
+
+a {
+  color: var(--wa-murasaki);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* Layout */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 2);
+}
+
+/* Utility Classes from website-style.md */
+.writing-mode-vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+.text-orientation-upright {
+  text-orientation: upright;
+}
+
+.bg-washi {
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.02) 2px,
+      rgba(0,0,0,0.02) 4px
+    );
+}
+
 
 .section-animate {
   margin-bottom: 2rem;
@@ -91,26 +133,10 @@ body {
   box-shadow: 0 8px 24px rgba(0,0,0,0.1);
 }
 
-a {
-  color: #000000;
-  text-decoration: none;
-}
 
-/* Header 樣式重置 */
+/* Header 樣式調整 */
 body {
-  padding-top: 48px; /* 確保內容不會被固定的 header 遮住 */
-}
-
-header {
-  background: #FFFFFF;
-  border-bottom: 1px solid #000000;
-  margin: 0;
-  height: 48px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
+  padding-top: var(--header-height); /* 確保內容不會被固定的 header 遮住 */
 }
 
 /* 導航連結樣式 */
@@ -157,15 +183,9 @@ button,
   margin-bottom: 1rem;
 }
 
-/* 移除所有動畫和過渡效果 */
+/* 和風極簡動畫效果 */
 * {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  background-image: none !important;
-  border-radius: 0 !important;
+  transition: color 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
 }
 
 /* 確保容器有適當的間距 */

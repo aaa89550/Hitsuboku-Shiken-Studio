@@ -1,0 +1,745 @@
+@import url('../styles/theme.css');
+
+/* ========================================
+   Portfolio 頁面 - 作品展示設計
+   ======================================== */
+
+.portfolio-container {
+  background-color: var(--wa-gofun);
+  color: var(--wa-sumi);
+}
+
+/* 通用樣式 */
+.section-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-family: var(--font-mincho);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--wa-murasaki);
+}
+
+/* ========================================
+   Section (k): 輪播區 - 精選作品展示
+   ======================================== */
+
+.featured-carousel-section {
+  padding: 8rem 0 6rem 0;
+  background: linear-gradient(135deg, var(--wa-gofun) 0%, rgba(255,255,251,0.8) 100%);
+}
+
+.portfolio-title {
+  font-family: var(--font-mincho);
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.portfolio-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: var(--wa-murasaki);
+}
+
+.portfolio-subtitle {
+  font-family: var(--font-gothic);
+  font-size: 1.3rem;
+  color: var(--wa-hai);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+  line-height: 1.6;
+}
+
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(136, 72, 152, 0.1);
+}
+
+.carousel-slide-wrapper {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.carousel-slide {
+  flex: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+}
+
+.carousel-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.carousel-content {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--wa-gofun);
+}
+
+.carousel-title {
+  font-family: var(--font-mincho);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  margin-bottom: 1.5rem;
+}
+
+.carousel-description {
+  font-family: var(--font-gothic);
+  font-size: 1.1rem;
+  color: var(--wa-hai);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.carousel-tags {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.carousel-tag {
+  padding: 0.5rem 1rem;
+  background: var(--wa-sakura);
+  color: var(--wa-sumi);
+  font-family: var(--font-gothic);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.carousel-tag:hover {
+  background: var(--wa-murasaki);
+  color: var(--wa-gofun);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(136, 72, 152, 0.8);
+  color: var(--wa-gofun);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.carousel-btn:hover {
+  background: var(--wa-murasaki);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+  left: 1rem;
+}
+
+.carousel-btn.next {
+  right: 1rem;
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: var(--wa-gofun);
+  transform: scale(1.2);
+}
+
+/* ========================================
+   Section (m): 作品列表區 - 可篩選的作品展示
+   ======================================== */
+
+.portfolio-grid-section {
+  padding: 6rem 0;
+  background: var(--wa-gofun);
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  color: var(--wa-hai);
+  border: 2px solid var(--wa-hai);
+  font-family: var(--font-gothic);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 25px;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  background: var(--wa-murasaki);
+  color: var(--wa-gofun);
+  border-color: var(--wa-murasaki);
+  transform: translateY(-2px);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.work-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(136, 72, 152, 0.1);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.work-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(136, 72, 152, 0.2);
+}
+
+.work-image-container {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.work-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.work-card:hover .work-image {
+  transform: scale(1.05);
+}
+
+.work-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(136, 72, 152, 0.3) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.work-card:hover .work-overlay {
+  opacity: 1;
+}
+
+.work-type-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--wa-murasaki);
+  color: var(--wa-gofun);
+  font-family: var(--font-gothic);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 15px;
+}
+
+.work-info {
+  padding: 1.5rem;
+}
+
+.work-title {
+  font-family: var(--font-mincho);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  margin-bottom: 1rem;
+}
+
+.work-description {
+  font-family: var(--font-gothic);
+  font-size: 0.95rem;
+  color: var(--wa-hai);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.work-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.work-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-gothic);
+  font-size: 0.9rem;
+}
+
+.work-detail-label {
+  color: var(--wa-hai);
+  font-weight: 500;
+}
+
+.work-detail-value {
+  color: var(--wa-sumi);
+  font-weight: 600;
+}
+
+.portfolio-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  margin: 2rem 0;
+}
+
+.portfolio-empty-title {
+  font-family: var(--font-mincho);
+  font-size: 1.5rem;
+  color: var(--wa-sumi);
+  margin-bottom: 1rem;
+}
+
+.portfolio-empty-description {
+  font-family: var(--font-gothic);
+  color: var(--wa-hai);
+  line-height: 1.6;
+}
+
+/* ========================================
+   Section (n): 創作者表單區 - 初始隱藏
+   ======================================== */
+
+.creator-form-section {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, rgba(136, 72, 152, 0.05) 0%, rgba(255, 192, 203, 0.05) 100%);
+  transition: all 0.5s ease;
+  overflow: hidden;
+}
+
+.creator-form-section.hidden {
+  max-height: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.creator-form-section.visible {
+  max-height: none;
+  opacity: 1;
+}
+
+.creator-form-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(136, 72, 152, 0.1);
+}
+
+.form-title {
+  font-family: var(--font-mincho);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.form-subtitle {
+  font-family: var(--font-gothic);
+  font-size: 1.1rem;
+  color: var(--wa-hai);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+.creator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  color: var(--wa-sumi);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem;
+  border: 2px solid rgba(136, 72, 152, 0.2);
+  border-radius: 6px;
+  font-family: var(--font-gothic);
+  font-size: 1rem;
+  background: var(--wa-gofun);
+  color: var(--wa-sumi);
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--wa-murasaki);
+  box-shadow: 0 0 0 3px rgba(136, 72, 152, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.submit-button,
+.cancel-button {
+  padding: 1rem 2rem;
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-button {
+  background: var(--wa-murasaki);
+  color: var(--wa-gofun);
+}
+
+.submit-button:hover {
+  background: var(--wa-sumi);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(136, 72, 152, 0.3);
+}
+
+.cancel-button {
+  background: transparent;
+  color: var(--wa-hai);
+  border: 2px solid var(--wa-hai);
+}
+
+.cancel-button:hover {
+  background: var(--wa-hai);
+  color: var(--wa-gofun);
+}
+
+.creator-form-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+}
+
+.toggle-form-button {
+  padding: 1rem 1.5rem;
+  background: var(--wa-murasaki);
+  color: var(--wa-gofun);
+  border: none;
+  border-radius: 25px;
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(136, 72, 152, 0.3);
+}
+
+.toggle-form-button:hover {
+  background: var(--wa-sumi);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(136, 72, 152, 0.4);
+}
+
+/* ========================================
+   CTA 區塊
+   ======================================== */
+
+.portfolio-cta-section {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, var(--wa-murasaki) 0%, rgba(136,72,152,0.9) 100%);
+  color: var(--wa-gofun);
+  text-align: center;
+}
+
+.cta-title {
+  font-family: var(--font-mincho);
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.cta-subtitle {
+  font-family: var(--font-gothic);
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  opacity: 0.9;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.cta-button.primary {
+  background: var(--wa-gofun);
+  color: var(--wa-murasaki);
+  border: 2px solid var(--wa-gofun);
+}
+
+.cta-button.primary:hover {
+  background: transparent;
+  color: var(--wa-gofun);
+  border-color: var(--wa-gofun);
+  transform: translateY(-2px);
+}
+
+.cta-button.secondary {
+  background: transparent;
+  color: var(--wa-gofun);
+  border: 2px solid var(--wa-gofun);
+}
+
+.cta-button.secondary:hover {
+  background: var(--wa-gofun);
+  color: var(--wa-murasaki);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   動畫效果
+   ======================================== */
+
+.work-card:nth-child(1) { animation-delay: 0.1s; }
+.work-card:nth-child(2) { animation-delay: 0.2s; }
+.work-card:nth-child(3) { animation-delay: 0.3s; }
+.work-card:nth-child(4) { animation-delay: 0.4s; }
+.work-card:nth-child(5) { animation-delay: 0.5s; }
+.work-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   響應式設計
+   ======================================== */
+
+@media (max-width: 768px) {
+  .portfolio-title {
+    font-size: 2.5rem;
+  }
+
+  .carousel-slide {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .carousel-content {
+    padding: 2rem;
+  }
+
+  .carousel-title {
+    font-size: 1.5rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .filter-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .filter-button {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .submit-button,
+  .cancel-button {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .creator-form-toggle {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-container {
+    padding: 0 1rem;
+  }
+
+  .featured-carousel-section {
+    padding: 6rem 0 4rem 0;
+  }
+
+  .portfolio-title {
+    font-size: 2rem;
+  }
+
+  .carousel-content {
+    padding: 1.5rem;
+  }
+
+  .portfolio-grid-section {
+    padding: 4rem 0;
+  }
+
+  .creator-form-content {
+    padding: 2rem;
+    margin: 0 1rem;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .work-image-container {
+    height: 200px;
+  }
+}

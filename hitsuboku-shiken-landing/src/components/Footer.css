@@ -1,0 +1,21 @@
+@import url('../styles/theme.css');
+
+.footer {
+  background-color: var(--wa-gofun);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: calc(var(--spacing-unit) * 2) 0;
+  margin-top: calc(var(--spacing-unit) * 4);
+  font-family: var(--font-gothic);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-copyright {
+  color: var(--wa-hai);
+  font-size: 0.875rem;
+}

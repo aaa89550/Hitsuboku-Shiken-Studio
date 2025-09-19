@@ -1,0 +1,394 @@
+@import url('../styles/theme.css');
+
+/* ========================================
+   Services 頁面 - 四個服務區塊設計
+   ======================================== */
+
+.services-container {
+  background-color: var(--wa-gofun);
+  color: var(--wa-sumi);
+}
+
+/* 通用樣式 */
+.section-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section */
+.services-hero {
+  padding: 8rem 0 4rem 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--wa-gofun) 0%, rgba(255,255,251,0.8) 100%);
+}
+
+.services-title {
+  font-family: var(--font-mincho);
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.services-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: var(--wa-murasaki);
+}
+
+.services-subtitle {
+  font-family: var(--font-gothic);
+  font-size: 1.3rem;
+  color: var(--wa-hai);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* 服務詳細區塊 */
+.service-detail-section {
+  padding: 6rem 0;
+  position: relative;
+}
+
+.service-detail-section:nth-child(even) {
+  background: linear-gradient(135deg, rgba(255,255,251,0.3) 0%, var(--wa-gofun) 100%);
+}
+
+.service-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.service-detail-content.reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+.service-detail-content.reverse .service-detail-text {
+  order: 2;
+}
+
+.service-detail-content.reverse .service-detail-visual {
+  order: 1;
+}
+
+.service-detail-title {
+  font-family: var(--font-mincho);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--wa-sumi);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.service-detail-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -0.5rem;
+  width: 60px;
+  height: 4px;
+  background: var(--wa-murasaki);
+}
+
+.service-detail-description {
+  font-family: var(--font-gothic);
+  font-size: 1.1rem;
+  color: var(--wa-hai);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.service-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-left: 3px solid var(--wa-sakura);
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  background: rgba(136, 72, 152, 0.05);
+  border-left-color: var(--wa-murasaki);
+  transform: translateX(4px);
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.feature-item span:last-child {
+  font-family: var(--font-gothic);
+  font-weight: 500;
+  color: var(--wa-sumi);
+}
+
+.service-detail-button {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--wa-murasaki);
+  color: var(--wa-gofun);
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-detail-button:hover {
+  background: var(--wa-sumi);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(136, 72, 152, 0.3);
+}
+
+/* 服務視覺區域 */
+.service-detail-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.service-placeholder {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, rgba(136, 72, 152, 0.1) 0%, rgba(255, 192, 203, 0.1) 100%);
+  border: 2px dashed var(--wa-hai);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mincho);
+  font-size: 1.2rem;
+  color: var(--wa-hai);
+  text-align: center;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+}
+
+.service-placeholder:hover {
+  border-color: var(--wa-murasaki);
+  background: linear-gradient(135deg, rgba(136, 72, 152, 0.2) 0%, rgba(255, 192, 203, 0.2) 100%);
+  color: var(--wa-sumi);
+}
+
+/* 特定服務區塊樣式 */
+.character-creation .service-placeholder {
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.2) 0%, rgba(255, 182, 193, 0.1) 100%);
+}
+
+.brand-visuals .service-placeholder {
+  background: linear-gradient(135deg, rgba(136, 72, 152, 0.2) 0%, rgba(147, 112, 219, 0.1) 100%);
+}
+
+.content-marketing .service-placeholder {
+  background: linear-gradient(135deg, rgba(51, 165, 184, 0.2) 0%, rgba(135, 206, 235, 0.1) 100%);
+}
+
+.business-collab .service-placeholder {
+  background: linear-gradient(135deg, rgba(169, 169, 169, 0.2) 0%, rgba(211, 211, 211, 0.1) 100%);
+}
+
+/* CTA 區塊 */
+.services-cta-section {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, var(--wa-murasaki) 0%, rgba(136,72,152,0.9) 100%);
+  color: var(--wa-gofun);
+  text-align: center;
+}
+
+.services-cta-content {
+  margin-bottom: 4rem;
+}
+
+.services-cta-title {
+  font-family: var(--font-mincho);
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.services-cta-subtitle {
+  font-family: var(--font-gothic);
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  opacity: 0.9;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.services-cta-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.services-cta-button.primary {
+  background: var(--wa-gofun);
+  color: var(--wa-murasaki);
+  border: 2px solid var(--wa-gofun);
+}
+
+.services-cta-button.primary:hover {
+  background: transparent;
+  color: var(--wa-gofun);
+  border-color: var(--wa-gofun);
+  transform: translateY(-2px);
+}
+
+.services-cta-button.secondary {
+  background: transparent;
+  color: var(--wa-gofun);
+  border: 2px solid var(--wa-gofun);
+}
+
+.services-cta-button.secondary:hover {
+  background: var(--wa-gofun);
+  color: var(--wa-murasaki);
+  transform: translateY(-2px);
+}
+
+/* 聯絡資訊 */
+.services-contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.contact-detail:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.contact-detail div {
+  font-family: var(--font-gothic);
+  line-height: 1.5;
+}
+
+.contact-detail strong {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+  .services-title {
+    font-size: 2.5rem;
+  }
+
+  .service-detail-content,
+  .service-detail-content.reverse {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .service-detail-content.reverse .service-detail-text,
+  .service-detail-content.reverse .service-detail-visual {
+    order: unset;
+  }
+
+  .service-detail-title {
+    font-size: 1.8rem;
+  }
+
+  .service-features {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .service-placeholder {
+    height: 200px;
+    font-size: 1rem;
+  }
+
+  .services-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .services-cta-button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .services-contact-info {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-container {
+    padding: 0 1rem;
+  }
+
+  .services-hero {
+    padding: 6rem 0 3rem 0;
+  }
+
+  .services-title {
+    font-size: 2rem;
+  }
+
+  .service-detail-section {
+    padding: 4rem 0;
+  }
+
+  .service-detail-title {
+    font-size: 1.5rem;
+  }
+
+  .contact-detail {
+    padding: 1rem;
+  }
+}

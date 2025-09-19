@@ -1,0 +1,23 @@
+/* 
+  和風極簡主義風格 (Wafu-Minimalism)
+  Based on docs/website-style.md
+*/
+
+:root {
+  /* 色票 (Color Palette) */
+  --wa-sumi: #1a1a1a;      /* 墨黑 (Ink Black) - 主要文字 */
+  --wa-gofun: #fffffb;     /* 胡粉白 (Shell White) - 背景 */
+  --wa-murasaki: #6CBC97;  /* 紫 (Purple) - 主要強調色 */
+  --wa-sakura: #BBA375;    /* 櫻色 (Sakura Pink) - 次要強調色 */
+  --wa-asagi: #B3B9BD;     /* 淺蔥 (Light Blue) - 點綴色 */
+  --wa-hai: #a9a9a9;       /* 灰 (Gray) - 輔助文字、邊框 */
+
+  /* 字體 (Font Family) */
+  --font-mincho: 'Noto Serif JP', serif; /* 襯線體 (明朝) - 用於標題 */
+  --font-gothic: 'Noto Sans JP', sans-serif; /* 非襯線體 (ゴシック) - 用於內文 */
+
+  /* 尺寸 (Sizing) */
+  --header-height: 60px;
+  --max-width: 1200px;
+  --spacing-unit: 1rem; /* 16px */
+}
